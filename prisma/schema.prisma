@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Usaremos PostgreSQL que es la base de datos por defecto de Supabase
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// 1. Catálogo de Servicios
+model Service {
+  id          String        @id @default(uuid())
+  name        String
+  description String?
+  duration    Int           // Duración en minutos
+  price       Float
+  isActive    Boolean       @default(true)
+  reservations Reservation[]
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+// 2. Base de Datos de Clientes
+model Customer {
+  id           String        @id @default(uuid())
+  name         String
+  phone        String        // Obligatorio para WhatsApp
+  email        String?       // Opcional
+  reservations Reservation[]
+  
+  createdAt    DateTime      @default(now())
+}
+
+// 3. Sistema de Reservas
+model Reservation {
+  id            String            @id @default(uuid())
+  customerId    String
+  customer      Customer          @relation(fields: [customerId], references: [id])
+  serviceId     String
+  service       Service           @relation(fields: [serviceId], references: [id])
+  
+  scheduledDate DateTime          // Fecha y hora exacta de la cita
+  status        ReservationStatus @default(PENDING)
+  qrReference   String?           // ID o URL del comprobante de pago QR
+  
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+// 4. Bloqueos de Disponibilidad (Para el Gestor de Disponibilidad)
+model ScheduleBlock {
+  id          String   @id @default(uuid())
+  reason      String?  // Ej: "Mantenimiento de Sauna", "Descanso personal"
+  startTime   DateTime
+  endTime     DateTime
+  
+  createdAt   DateTime @default(now())
+}
+// Estados de la reserva controlados
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
