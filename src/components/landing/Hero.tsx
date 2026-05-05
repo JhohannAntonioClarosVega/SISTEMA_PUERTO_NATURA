@@ -36,15 +36,14 @@ export function Hero() {
           </p>
         </div>
         
-        <div className="mt-4">
+      <div className="mt-4 w-full sm:w-auto">
           <Button 
             asChild 
-            size="lg" 
-            // Botón marrón elegante y minimalista
-            className="group relative bg-[#F7F5F0] hover:bg-[#E8E4D9] text-[#3E362E] rounded-none px-12 py-8 text-sm md:text-base font-bold tracking-widest uppercase transition-all duration-300 hover:scale-105 shadow-xl"
+            // Quitamos el size="lg" porque a veces bloquea la altura en móviles
+            className="group relative bg-[#F7F5F0] hover:bg-[#E8E4D9] text-[#3E362E] rounded-none px-4 md:px-12 py-4 md:py-8 h-auto w-full sm:w-max text-xs sm:text-sm md:text-base font-bold tracking-wider md:tracking-widest uppercase transition-all duration-300 hover:scale-105 shadow-xl whitespace-normal text-center flex items-center justify-center"
           >
             <Link href="#reservas">
-              Reserva tu momento de relajacion
+              Reserva tu momento de relajación
             </Link>
           </Button>
         </div>
